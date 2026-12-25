@@ -1,0 +1,19 @@
+import Razorpay from 'razorpay';
+
+export const isRazorpayConfigured = () =>
+  Boolean(process.env.RAZORPAY_KEY_ID && process.env.RAZORPAY_KEY_SECRET);
+
+let instance = null;
+
+export const getRazorpayInstance = () => {
+  if (!isRazorpayConfigured()) {
+    throw new Error('Razorpay credentials are not configured in environment variables');
+  }
+  if (!instance) {
+    instance = new Razorpay({
+      key_id: process.env.RAZORPAY_KEY_ID,
+      key_secret: process.env.RAZORPAY_KEY_SECRET,
+    });
+  }
+  return instance;
+};
